@@ -153,7 +153,36 @@ int main (int argc, char** argv) {
 ```
 The main function of the program is run when the .cpp file is run individually, rather than being imported into a separate script. In this case, the script initializes a ros node called BehaviorEx, initializes and instance of the Behavior node, and then runs ros spin to allow the callback functions to be continually updated.
 
-The packages behavior.yaml file is read by the state controller to know which behaviors to allow to control the tractor and what relative priorities the behaviors have:
+# 2. Building your nodes
+The tractor package already has a CMakeLists.txt built, so all that needs to be done is to add BehaviorEx to the file such that it is compiled with the rest of the repository. Add the following lines:
+```
+## Declare a C++ executable
+## With catkin_make all packages are built within a single CMake context
+## The recommended prefix ensures that target names across packages don't collide
+
+...
+
+add_executable(BehaviorEx src/BehaviorEx/BehaviorEx.cpp)
+```
+This line points to BehaviorEx.cpp as an executable file that catkin needs to ensure compiles properly.
+```
+## Specify libraries to link a library or executable target against
+
+...
+
+target_link_libraries(BehaviorEx ${catkin_LIBRARIES})
+```
+This line allows the .cpp file to access the ROS libraries such that it has all of the information necessary to compile.
+
+Now run catkin_make:
+```
+# In your catkin workspace
+$ cd ~/catkin_ws
+$ catkin_make
+```
+
+# 3. Registering Your Behavior
+The last step in writing a new behavior for the tractor is to register your behavior with the main state controller such that the state controller doesn't discard messages received from a behavior it does not recognize. Add your behavior to `gravl/config/tractor_behaviors.yaml`, a file that is read by the state controller to know which behaviors to allow to control the tractor and what relative priorities the behaviors have:
 ```
 behaviors/safety: '0'
 behaviors/teleop: '1'
