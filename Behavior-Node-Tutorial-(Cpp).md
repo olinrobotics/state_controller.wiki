@@ -1,4 +1,4 @@
-# 1. Writing the Behavior Node (c++)
+# 1. Writing a Behavior Node (c++)
 The following instructions detail how to create a behavior for the tractor that interfaces with the tractor's state controller using roscpp. First, let's create a basic behavior node (_example code adapted from ROS c++ PublisherSubscriber tutorial_ ([link](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28c%2B%2B%29))):
 
 ## 1.1 The Code
